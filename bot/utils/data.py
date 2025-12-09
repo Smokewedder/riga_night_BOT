@@ -77,6 +77,17 @@ def save_data(file_path: Path, data: Any):
     with open(file_path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
+# ==========================================================
+# ✅ НОВАЯ ФУНКЦИЯ, КОТОРУЮ ВЫ ИСКАЛИ
+# ==========================================================
+def save_drinks(drinks_data: Dict[str, Any]):
+    """
+    Saves the drinks menu back to drinks.json using the DRINKS_FILE path.
+    Used by the /admenu functionality.
+    """
+    save_data(DRINKS_FILE, drinks_data)
+# ==========================================================
+
 
 def save_order_counts(user_order_data: Dict[str, Any]):
     """

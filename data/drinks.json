@@ -10,39 +10,38 @@
         "ru": "Cēsu Premium 0.5L",
         "en": "Cēsu Premium 0.5L",
         "lv": "Cēsu Premium 0.5L",
-        "price": 3.00,
+        "price": 3.0,
         "cost": 1.25
       },
       "Leffe Blonde": {
         "ru": "Leffe Blonde 0.33L",
         "en": "Leffe Blonde 0.33L",
         "lv": "Leffe Blonde 0.33L",
-        "price": 4.00,
+        "price": 4.0,
         "cost": 2.09
       },
       "1664 Blanc": {
         "ru": "1664 Blanc 0.5L",
         "en": "1664 Blanc 0.5L",
         "lv": "1664 Blanc 0.5L",
-        "price": 3.50,
+        "price": 3.5,
         "cost": 1.89
       },
       "Carlsberg": {
         "ru": "Carlsberg 0.5L",
         "en": "Carlsberg 0.5L",
         "lv": "Carlsberg 0.5L",
-        "price": 3.50,
+        "price": 3.5,
         "cost": 1.74
       },
-            "Corona Extra": {
+      "Corona Extra": {
         "ru": "Corona Extra 0.35L",
         "en": "Corona Extra 0.35L",
         "lv": "Corona Extra 0.35L",
-        "price": 3.00,
+        "price": 3.0,
         "cost": 1.69
       }
     }
-
   },
   "vodka": {
     "name": {
@@ -55,35 +54,35 @@
         "ru": "Finlandia 0.7L",
         "en": "Finlandia 0.7L",
         "lv": "Finlandia 0.7L",
-        "price": 30.00,
+        "price": 30.0,
         "cost": 14.99
       },
       "Finlandia 1L": {
         "ru": "Finlandia 1L",
         "en": "Finlandia 1L",
         "lv": "Finlandia 1L",
-        "price": 35.00,
+        "price": 35.0,
         "cost": 15.89
       },
       "Beluga": {
         "ru": "Beluga 0.7L",
         "en": "Beluga 0.7L",
         "lv": "Beluga 0.7L",
-        "price": 75.50,
+        "price": 75.5,
         "cost": 41.99
       },
       "Absolut 0.7L": {
         "ru": "Absolut 0.7L",
         "en": "Absolut 0.7L",
         "lv": "Absolut 0.7L",
-        "price": 30.00,
+        "price": 30.0,
         "cost": 18.19
       },
-        "Absolut 1L": {
+      "Absolut 1L": {
         "ru": "Absolut 1L",
         "en": "Absolut 1L",
         "lv": "Absolut 1L",
-        "price": 35.00,
+        "price": 35.0,
         "cost": 20.59
       }
     }
@@ -99,42 +98,42 @@
         "ru": "Jack Daniels 0.7L",
         "en": "Jack Daniels 0.7L",
         "lv": "Jack Daniels 0.7L",
-        "price": 35.00,
+        "price": 35.0,
         "cost": 20.99
       },
       "Jack Daniels 1L": {
         "ru": "Jack Daniels 1L",
         "en": "Jack Daniels 1L",
         "lv": "Jack Daniels 1L",
-        "price": 41.00,
+        "price": 41.0,
         "cost": 27.99
       },
-        "Chivas Regal 12YO": {
+      "Chivas Regal 12YO": {
         "ru": "Chivas Regal 12YO 0.7L",
         "en": "Chivas Regal 12YO 0.7L",
         "lv": "Chivas Regal 12YO 0.7L",
-        "price": 60.00,
+        "price": 60.0,
         "cost": 35.99
       },
-        "Ballantines 0.7L": {
+      "Ballantines 0.7L": {
         "ru": "Ballantines 0.7L",
         "en": "Ballantines 0.7L",
         "lv": "Ballantines 0.7L",
-        "price": 30.00,
+        "price": 30.0,
         "cost": 20.99
       },
-        "Ballantines 1L": {
+      "Ballantines 1L": {
         "ru": "Ballantines 1L",
         "en": "Ballantines 1L",
         "lv": "Ballantines 1L",
-        "price": 35.00,
+        "price": 35.0,
         "cost": 20.99
       },
-        "Proper Twelve": {
+      "Proper Twelve": {
         "ru": "Proper Twelve 0.7L",
         "en": "Proper Twelve 0.7L",
         "lv": "Proper Twelve 0.7L",
-        "price": 35.00,
+        "price": 35.0,
         "cost": 22.99
       }
     }
@@ -150,45 +149,45 @@
         "ru": "Captain Morgan Spiced Gold 1L",
         "en": "Captain Morgan Spiced Gold 1L",
         "lv": "Captain Morgan Spiced Gold 1L",
-        "price": 30.00,
+        "price": 30.0,
         "cost": 15.49
       },
-        "Bacardi Oakheart 1L": {
+      "Bacardi Oakheart 1L": {
         "ru": "Bacardi Oakheart 1L",
         "en": "Bacardi Oakheart 1L",
         "lv": "Bacardi Oakheart 1L",
-        "price": 30.00,
+        "price": 30.0,
         "cost": 16.49
       },
-        "Bacardi Oakheart 0.7L": {
+      "Bacardi Oakheart 0.7L": {
         "ru": "Bacardi Oakheart 0.7L",
         "en": "Bacardi Oakheart 0.7L",
         "lv": "Bacardi Oakheart 0.7L",
-        "price": 25.00,
+        "price": 25.0,
         "cost": 13.99
       },
-        "The Kraken Black Spiced": {
+      "The Kraken Black Spiced": {
         "ru": "The Kraken Black Spiced 0.7L",
         "en": "The Kraken Black Spiced 0.7L",
         "lv": "The Kraken Black Spiced 0.7L",
-        "price": 50.00,
+        "price": 50.0,
         "cost": 25.49
       },
-        "Bacardi Carta Blanca": {
+      "Bacardi Carta Blanca": {
         "ru": "Bacardi Carta Blanca 1L",
         "en": "Bacardi Carta Blanca 1L",
         "lv": "Bacardi Carta Blanca 1L",
-        "price": 35.00,
+        "price": 35.0,
         "cost": 18.89
       },
-        "Bacardi Spiced": {
+      "Bacardi Spiced": {
         "ru": "Bacardi Spiced 1L",
         "en": "Bacardi Spiced 1L",
         "lv": "Bacardi Spiced 1L",
-        "price": 35.00,
+        "price": 35.0,
         "cost": 18.99
       }
-    }  
+    }
   },
   "Liquor": {
     "name": {
@@ -201,14 +200,14 @@
         "ru": "Jagermaister 0.7L",
         "en": "Jagermaister 0.7L",
         "lv": "Jagermaister 0.7L",
-        "price": 25.00,
+        "price": 25.0,
         "cost": 16.99
       },
-        "Jagermaister 1L": {
+      "Jagermaister 1L": {
         "ru": "Jagermaister 1L",
         "en": "Jagermaister 1L",
         "lv": "Jagermaister 1L",
-        "price": 36.00,
+        "price": 36.0,
         "cost": 24.99
       }
     }
@@ -224,33 +223,33 @@
         "ru": "Askaneli Master Blend VS 0.7L",
         "en": "Askaneli Master Blend VS 0.7L",
         "lv": "Askaneli Master Blend VS 0.7L",
-        "price": 38.00,
+        "price": 38.0,
         "cost": 22.99
       },
-        "J.P.Chenet VSOP": {
+      "J.P.Chenet VSOP": {
         "ru": "J.P.Chenet VSOP 0.7L",
         "en": "J.P.Chenet VSOP 0.7L",
         "lv": "J.P.Chenet VSOP 0.7L",
-        "price": 25.00,
+        "price": 25.0,
         "cost": 11.99
       },
-        "J.P.Chenet Reserve Imperiale": {
+      "J.P.Chenet Reserve Imperiale": {
         "ru": "J.P.Chenet Reserve Imperiale 0.5L",
         "en": "J.P.Chenet Reserve Imperiale 0.5L",
         "lv": "J.P.Chenet Reserve Imperiale 0.5L",
-        "price": 25.00,
+        "price": 25.0,
         "cost": 13.79
       },
-        "J.P.Chenet Imperiale": {
+      "J.P.Chenet Imperiale": {
         "ru": "J.P.Chenet Imperiale 0.7L",
         "en": "J.P.Chenet Imperiale 0.7L",
         "lv": "J.P.Chenet Imperiale 0.7L",
-        "price": 30.00,
+        "price": 30.0,
         "cost": 18.49
       }
-   }
+    }
   },
-   "Wine": {
+  "Wine": {
     "name": {
       "ru": "Вино",
       "en": "Wine",
@@ -261,34 +260,33 @@
         "ru": "Casalforte Pinot Grigio Venezie 0.75L",
         "en": "Casalforte Pinot Grigio Venezie 0.75L",
         "lv": "Casalforte Pinot Grigio Venezie 0.75L",
-        "price": 15.00,
+        "price": 15.0,
         "cost": 6.79
       },
-        "Casalforte Pinot Grigio Delle Venezie": {
+      "Casalforte Pinot Grigio Delle Venezie": {
         "ru": "Casalforte Pinot Grigio Delle Venezie 0.75L",
         "en": "Casalforte Pinot Grigio Delle Venezie 0.75L",
         "lv": "Casalforte Pinot Grigio Delle Venezie 0.75L",
-        "price": 16.00,
+        "price": 16.0,
         "cost": 7.99
       },
-        "The Scream Barbera": {
+      "The Scream Barbera": {
         "ru": "The Scream Barbera 0.75L",
         "en": "The Scream Barbera 0.75L",
         "lv": "The Scream Barbera 0.75L",
-        "price": 16.50,
+        "price": 16.5,
         "cost": 8.49
       },
-        "Ripasso della Valpolicella Affreschi": {
+      "Ripasso della Valpolicella Affreschi": {
         "ru": "Ripasso della Valpolicella Affreschi 0.75L",
         "en": "Ripasso della Valpolicella Affreschi 0.75L",
         "lv": "Ripasso della Valpolicella Affreschi 0.75L",
-        "price": 19.00,
+        "price": 19.0,
         "cost": 9.99
       }
     }
-     
   },
-    "Sparkling wine": {
+  "Sparkling wine": {
     "name": {
       "ru": "Игристое вино",
       "en": "Sparkling wine",
@@ -299,11 +297,11 @@
         "ru": "Martini Asti 0.2L",
         "en": "Martini Asti 0.2L",
         "lv": "Martini Asti 0.2L",
-        "price": 7.50,
+        "price": 7.5,
         "cost": 3.99
       }
     }
-  },       
+  },
   "Soft drinks": {
     "name": {
       "ru": "Безалкогольные напитки",
@@ -315,31 +313,30 @@
         "ru": "Ред Булл",
         "en": "Red Bull",
         "lv": "Red Bull",
-        "price": 2.50,
+        "price": 2.5,
         "cost": 1.59
-
       },
       "monster": {
         "ru": "Монстр",
         "en": "Monster",
         "lv": "Monster",
-        "price": 2.50,
+        "price": 2.5,
         "cost": 1.35
       },
-        "ORN Craft Rose": {
+      "ORN Craft Rose": {
         "ru": "ORN Craft Rose 1.5L",
         "en": "ORN Craft Rose 1.5L",
         "lv": "ORN Craft Rose 1.5L",
-        "price": 3.00,
+        "price": 3.0,
         "cost": 2.09
       },
-        "Coca Cola": {
+      "Coca Cola": {
         "ru": "Coca Cola 1.5L",
         "en": "Coca Cola 1.5L",
         "lv": "Coca Cola 1.5L",
-        "price": 3.50,
+        "price": 3.5,
         "cost": 2.35
       }
-    }  
-  }  
+    }
+  }
 }

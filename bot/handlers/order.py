@@ -29,6 +29,7 @@ user_sessions: Dict[int, Dict[str, Any]] = {}
 user_order_progress: Dict[int, Dict[str, Any]] = {}  # waiting for quantity input
 _group_message_registry: Dict[int, Tuple[int, int]] = {}
 _courier_dm_registry: Dict[Tuple[int, int], int] = {}
+user_feedback_progress: Dict[int, Dict[str, Any]] = {}  # waiting for text input (NEW)
 
 
 # ====== Helpers ======
@@ -57,13 +58,15 @@ def build_maps_links(location):
 
     if isinstance(location, dict) and "latitude" in location and "longitude" in location:
         lat, lon = location["latitude"], location["longitude"]
-        google = f"https://www.google.com/maps/search/?api=1&query={lat},{lon}"
+        # ИСПРАВЛЕНО: Убрано googleusercontent.com/maps.google.com/0, оставлена прямая ссылка
+        google = f"http://maps.google.com/maps?q={lat},{lon}"
         waze = f"https://waze.com/ul?q={lat},{lon}&navigate=yes"
         return f"<a href='{google}'>Google Maps</a> | <a href='{waze}'>Waze</a>"
 
     if isinstance(location, str):
         query = location.replace(" ", "+")
-        google = f"https://www.google.com/maps/search/?api=1&query={query}"
+        # ИСПРАВЛЕНО: Убрано googleusercontent.com/maps.google.com/0, оставлена прямая ссылка
+        google = f"http://maps.google.com/maps?q={query}"
         waze = f"https://waze.com/ul?q={query}&navigate=yes"
         return f"<a href='{google}'>Google Maps</a> | <a href='{waze}'>Waze</a>"
 
@@ -565,6 +568,40 @@ async def handle_callback_query(update: Update, context: ContextTypes.DEFAULT_TY
             await _handle_cancel_by_courier(update, context, display_no, customer_id)
             return
 
+    # ---- Feedback flow (NEW) ----
+    if data.startswith("rate:"):
+        parts = data.split(":")
+        rating = int(parts[1])
+        display_no = int(parts[2])
+
+        # Delete the star rating message
+        try:
+            await query.message.delete()
+        except Exception:
+            pass
+        try:
+            # We don't use last_bot_message_id for this as we delete specific message
+            pass
+        except Exception:
+            pass
+
+        # Set user state to wait for text feedback
+        user_feedback_progress[user_id] = {
+            "display_no": display_no,
+            "rating": rating,
+            "lang": lang,
+        }
+
+        prompt = tr(
+            lang,
+            "📝 Thank you! Please share a short text review (or type 'skip'):",
+            "📝 Спасибо! Пожалуйста, напишите краткий текстовый отзыв (или введите 'skip'):",
+            "📝 Paldies! Lūdzu, dalieties ar īsu atsauksmi (vai rakstiet 'skip'):",
+        )
+        msg = await context.bot.send_message(chat_id=query.message.chat_id, text=prompt)
+        context.user_data["last_bot_message_id"] = msg.message_id # to delete later
+        return
+
 
 # ====== Keyboards ======
 
@@ -624,6 +661,19 @@ def build_courier_private_keyboard(display_no: int, customer_id: int) -> InlineK
             InlineKeyboardButton("❌ Cancel order", callback_data=f"courier_private:cancel:{display_no}:{customer_id}"),
         ]
     ])
+
+
+def build_rating_keyboard(display_no: int, lang: str) -> InlineKeyboardMarkup:
+    """NEW: Keyboard for 1-5 star rating."""
+    stars = "⭐️"
+    buttons = [
+        InlineKeyboardButton(f"1 {stars}", callback_data=f"rate:1:{display_no}"),
+        InlineKeyboardButton(f"2 {stars}", callback_data=f"rate:2:{display_no}"),
+        InlineKeyboardButton(f"3 {stars}", callback_data=f"rate:3:{display_no}"),
+        InlineKeyboardButton(f"4 {stars}", callback_data=f"rate:4:{display_no}"),
+        InlineKeyboardButton(f"5 {stars}", callback_data=f"rate:5:{display_no}"),
+    ]
+    return InlineKeyboardMarkup([buttons])
 
 
 # ====== Order preview ======
@@ -762,6 +812,31 @@ async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE):
     session = user_sessions.get(user_id)
 
     text = update.message.text.strip()
+    
+    # Text Feedback (NEW)
+    if user_id in user_feedback_progress:
+        feedback_info = user_feedback_progress.pop(user_id)
+        display_no = feedback_info["display_no"]
+        rating = feedback_info["rating"]
+        lang = feedback_info["lang"]
+
+        await clean_chat(update, context)
+
+        review_text = text if text.lower() != "skip" else None
+
+        # --- Сохранение/отправка фидбека ---
+        await _save_and_notify_feedback(context, update.effective_user, display_no, rating, review_text, lang)
+        
+        thank_you_msg = tr(
+            lang,
+            "🎉 Your feedback has been recorded! Thank you for your review.",
+            "🎉 Ваш отзыв записан! Спасибо за обратную связь.",
+            "🎉 Jūsu atsauksme ir reģistrēta! Paldies par atsauksmi."
+        )
+        sent = await update.effective_chat.send_message(thank_you_msg)
+        add_user_message(user_id, sent.message_id)
+        
+        return
 
     # Quantity
     if user_id in user_order_progress:
@@ -894,6 +969,46 @@ def _save_order(order: Dict[str, Any]):
     path = order_json_path(order["display_no"], dk)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(order, f, ensure_ascii=False, indent=2)
+
+
+async def _save_and_notify_feedback(
+    context: ContextTypes.DEFAULT_TYPE,
+    user: Any, # telegram.User
+    display_no: int,
+    rating: int,
+    review_text: Optional[str],
+    lang: str,
+):
+    """NEW: Saves the feedback (simulated) and notifies admins."""
+    
+    stars = "⭐️" * rating
+    review_display = review_text if review_text else tr(lang, "(No text review)", "(Без текстового отзыва)", "(Bez teksta atsauksmes)")
+
+    # 1. Simulate saving the feedback (in a real app, you'd log this to a file or DB)
+    feedback_record = {
+        "display_no": display_no,
+        "user_id": user.id,
+        "username": user.username,
+        "rating": rating,
+        "review": review_text,
+        "created_at": now_local().isoformat(),
+    }
+    logging.info(f"[FEEDBACK] Order #{display_no}: Rating {rating}, Review: '{review_text}'")
+
+    # 2. Notify admins
+    admin_notification = (
+        f"🌟 <b>NEW CUSTOMER FEEDBACK</b> 🌟\n\n"
+        f"📦 Order #<b>{display_no}</b>\n"
+        f"👤 Customer: @{user.username or user.id}\n"
+        f"✨ Rating: <b>{rating} {stars}</b>\n"
+        f"📝 Review:\n{review_display}"
+    )
+
+    await context.bot.send_message(
+        GROUP_CHAT_ID,
+        admin_notification,
+        parse_mode=ParseMode.HTML,
+    )
 
 
 async def _handle_accept(update: Update, context: ContextTypes.DEFAULT_TYPE, display_no: int):
@@ -1202,13 +1317,26 @@ async def _handle_delivered(update: Update, context: ContextTypes.DEFAULT_TYPE, 
     # отправляем сообщение клиенту
     await context.bot.send_message(customer_id, text_delivered, parse_mode=ParseMode.HTML)
 
+    # --- запрашиваем фидбек (NEW) ---
+    prompt = tr(
+        user_lang,
+        "✨ How would you rate your order (1-5 stars)?",
+        "✨ Как бы вы оценили свой заказ (1-5 звезд)?",
+        "✨ Kā jūs novērtētu savu pasūtījumu (1-5 zvaigznes)?"
+    )
+    kb = build_rating_keyboard(display_no, user_lang)
+    sent = await context.bot.send_message(customer_id, prompt, reply_markup=kb)
+    add_user_message(customer_id, sent.message_id) # чтобы потом удалить
+
     # --- удаляем все старые сообщения ---
     try:
         messages = load_user_messages()
         to_delete = messages.get(str(customer_id), [])
         for mid in to_delete:
             try:
-                await context.bot.delete_message(customer_id, mid)
+                # Временно не удаляем сообщения, чтобы не удалить запрос фидбека
+                # await context.bot.delete_message(customer_id, mid)
+                pass
             except Exception:
                 continue
         clear_user_messages(customer_id)

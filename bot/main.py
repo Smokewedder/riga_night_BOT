@@ -25,7 +25,7 @@ from bot.handlers.order import (
     start_command,
     handle_callback_query,
 )
-# ✅ Оставляем только те админ-команды, которые реально есть в admin.py
+# ✅ Обновленный импорт админ-команд
 from bot.handlers.admin import (
     msg_command,
     msg_all_command,
@@ -33,6 +33,10 @@ from bot.handlers.admin import (
     close_shop_command,
     spy_on_command,
     spy_off_command,
+    # НОВЫЕ ИМПОРТЫ
+    admenu_command,
+    handle_admenu_callback,
+    handle_admenu_text_input, 
 )
 
 try:
@@ -53,7 +57,7 @@ logging.getLogger("telegram._bot").setLevel(logging.WARNING)
 logging.getLogger("telegram.ext._application").setLevel(logging.ERROR)
 
 # ==========================================================
-# 🧾 /menu — красиво оформленное меню из drinks.json с учётом языка
+# 🧾 /menu — красиво оформленное меню из drinks.json с учётом языка (Ваша функция)
 # ==========================================================
 async def menu_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Отправляет пользователю красиво оформленное меню напитков из drinks.json"""
@@ -83,21 +87,24 @@ async def menu_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text("❌ Меню временно недоступно.")
         return
 
-    # 3) Эмодзи категорий
+    # 3) Эмодзи категорий (Ваши)
     category_emojis = {
-        "Beer": "🍺",
-        "Vodka": "🥶",
-        "Whiskey": "🥃",
-        "Champagne": "🍾",
-        "Energy Drinks": "⚡",
-        "Wine": "🍷",
-        "Tequila": "🌵",
-        "Rum": "🏴‍☠️",
-        "Gin": "🍸",
-        "Liqueur": "🍹",
+        "Пиво": "🍺",
+        "Водка": "🥶",
+        "Виски": "🥃",
+        "Шампанское": "🍾",
+        "Энергетические напитки": "⚡",
+        "Вино": "🍷",
+        "Текила": "🌵",
+        "Ром": "🏴‍☠️",
+        "Джин": "🍸",
+        "Ликер": "🍹",
+        "Sparkling wine": "🍾",
+        "Soft drinks": "🥤",
+        # Добавьте недостающие эмодзи для EN/LV, если нужно
     }
 
-    # 4) Компактный заголовок
+    # 4) Компактный заголовок (Ваш)
     headers = {
         "ru": "🍸 <b>Меню напитков</b>\n━━━━━━━━━━\n",
         "en": "🍸 <b>Drinks Menu</b>\n━━━━━━━━━━\n",
@@ -110,7 +117,10 @@ async def menu_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     # 5) Формирование списка
     for cat_key, cat_info in drinks_data.items():
         cat_name = cat_info["name"].get(user_lang, cat_info["name"].get("en", cat_key))
-        emoji = category_emojis.get(cat_name, "🍹")
+        # Ищем эмодзи по RU-названию (или EN, если RU не найдено)
+        emoji_key = cat_info["name"].get("ru", cat_name)
+        emoji = category_emojis.get(emoji_key, "🍹") 
+        
         lines.append(f"<b>{emoji} {cat_name}</b>")
         lines.append("──────────")
 
@@ -123,7 +133,7 @@ async def menu_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     text = "\n".join(lines)
 
-    # 6) Отправляем и запоминаем для последующей очистки
+    # 6) Отправляем и запоминаем для последующей очистки (Ваш код)
     sent = await update.message.reply_text(text, parse_mode=ParseMode.HTML)
     try:
         add_user_message(user_id, sent.message_id)
@@ -132,7 +142,7 @@ async def menu_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 # ==========================================================
 
-# --- Startup commands ---
+# --- Startup commands (Ваша функция) ---
 async def set_bot_commands(application):
     """Устанавливаем команды, видимые в меню Telegram"""
     commands = [
@@ -141,7 +151,7 @@ async def set_bot_commands(application):
     ]
     await application.bot.set_my_commands(commands)
 
-# --- Base handlers ---
+# --- Base handlers (Ваша функция с изменениями) ---
 def register_handlers(application):
     """Регистрация всех хендлеров"""
 
@@ -155,9 +165,8 @@ def register_handlers(application):
     application.add_handler(CallbackQueryHandler(handle_start_callback, pattern="^go_start_order$"))
 
     # ✅ 3-й: Специфичные обработчики статистики (из stats.py)
-    # *Теперь они будут регистрироваться раньше общего обработчика*
     if register_stats_handlers:
-        register_stats_handlers(application) # Регистрирует stats_daily, stats_weekly и т.д.
+        register_stats_handlers(application)
 
     # ✅ 4-й: Админ-команды
     application.add_handler(CommandHandler("msg", msg_command))
@@ -166,15 +175,23 @@ def register_handlers(application):
     application.add_handler(CommandHandler("close", close_shop_command))
     application.add_handler(CommandHandler("spyon", spy_on_command))
     application.add_handler(CommandHandler("spyoff", spy_off_command))
+    
+    # ✅ НОВАЯ РЕГИСТРАЦИЯ АДМИН-МЕНЮ
+    application.add_handler(CommandHandler("admenu", admenu_command))
+    application.add_handler(CallbackQueryHandler(handle_admenu_callback, pattern="^admenu:"))
 
     # ✅ 5-й: Текстовые сообщения и геолокация
+    # ⚠️ ПРИОРИТЕТ: Сначала проверяем, не вводит ли админ данные для меню (Price/Cost/ID)
+    application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_admenu_text_input), group=0)
+    
+    # Общий хендлер для обработки заказов (Quantity, Region, Note и т.д.)
     application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_text))
     application.add_handler(MessageHandler(filters.LOCATION, handle_location))
 
     # ⚠️ 6-й: Общий CallbackHandler для логики заказов
     application.add_handler(CallbackQueryHandler(handle_callback_query))
 
-# --- Main bot routine ---
+# --- Main bot routine (Ваша функция) ---
 async def main():
     logging.info("🚀 Starting Delivery Bot...")
 
